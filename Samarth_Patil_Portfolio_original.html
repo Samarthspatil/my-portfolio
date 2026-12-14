@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Samarth Patil - AI/ML Student, Developer and Tech Enthusiast">
+<title>Samarth Patil | Portfolio</title>
+
+<style>
+:root {
+  --bg: #090b12;
+  --card: #141a29;
+  --text: #edf1fb;
+  --muted: #9ba6bd;
+  --purple: #8b7cff;
+  --cyan: #45d6c5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9,11,18,.95);
+  border-bottom: 1px solid #252b3b;
+  padding: 20px 0;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 70px 0;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 7vw, 75px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #a99dff, #45d6c5);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.primary {
+  background: var(--purple);
+  color: white;
+}
+
+.secondary {
+  border: 1px solid #45415f;
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+.profile {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #393263, #151a2c);
+  border: 2px solid var(--purple);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 90px;
+  font-weight: bold;
+  color: #c4baff;
+  box-shadow: 0 0 70px #5143a455;
+}
+
+section {
+  padding: 90px 0;
+  border-top: 1px solid #202638;
+}
+
+.section-title {
+  font-size: 38px;
+  margin-bottom: 35px;
+}
+
+.section-title span {
+  color: var(--purple);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #283047;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.card p {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.fact strong {
+  display: block;
+  color: var(--cyan);
+  font-size: 20px;
+}
+
+.fact span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project {
+  transition: .3s;
+}
+
+.project:hover {
+  transform: translateY(-7px);
+  border-color: var(--purple);
+}
+
+.project h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.project p {
+  font-size: 15px;
+}
+
+.project-number {
+  color: var(--cyan);
+  font-size: 13px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tag {
+  background: #25213d;
+  color: #c7bdff;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skills-grid h3 {
+  margin-bottom: 15px;
+  color: var(--cyan);
+}
+
+.skills-grid p {
+  color: var(--muted);
+}
+
+.timeline {
+  border-left: 2px solid var(--purple);
+  padding-left: 25px;
+}
+
+.timeline-item {
+  margin-bottom: 30px;
+}
+
+.timeline-item h3 {
+  font-size: 20px;
+}
+
+.timeline-item p {
+  color: var(--muted);
+}
+
+.contact {
+  text-align: center;
+  background: linear-gradient(120deg, #19172e, #102326);
+  border: 1px solid #343052;
+  border-radius: 20px;
+  padding: 45px 20px;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 15px 0 25px;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media(max-width: 850px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .about-grid,
+  .projects-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile {
+    width: 220px;
+    height: 220px;
+    font-size: 65px;
+  }
+}
+
+@media(max-width: 600px) {
+  .nav-content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 13px;
+  }
+
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-content">
+    <div class="logo">SP<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="container hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Hello, I'm Samarth Patil</div>
+    <h1>Building Ideas<br>Into <span class="gradient">Technology.</span></h1>
+    <p>AI/ML Student | Developer | Tech Enthusiast</p>
+    <p style="margin-top:15px">
+      Computer Science student passionate about artificial
+      intelligence, software development and solving
+      real-world problems through technology.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn primary">Explore Projects ↗</a>
+      <a href="#contact" class="btn secondary">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="profile">SP</div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About <span>Me.</span></h2>
+
+    <div class="about-grid">
+      <div class="card">
+        <h3>Who Am I?</h3>
+        <p>
+          I'm Samarth Patil, pursuing Computer Science
+          with a specialization in AI/ML at Hyderabad Institute
+          of Technology and Management (HITAM).
+        </p>
+        <p>
+          I enjoy exploring artificial intelligence, building
+          software applications and experimenting with
+          technologies that solve practical problems.
+        </p>
+        <p>
+          My interests include AI/ML, IoT, full-stack development,
+          automation and product innovation.
+        </p>
+      </div>
+
+      <div class="facts">
+        <div class="card fact">
+          <strong>HITAM</strong>
+          <span>College</span>
+        </div>
+        <div class="card fact">
+          <strong>CSM</strong>
+          <span>AI/ML Specialization</span>
+        </div>
+        <div class="card fact">
+          <strong>AI/ML</strong>
+          <span>Primary Interest</span>
+        </div>
+        <div class="card fact">
+          <strong>Hyderabad</strong>
+          <span>India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">Featured <span>Projects.</span></h2>
+
+    <div class="projects-grid">
+
+      <div class="card project">
+        <span class="project-number">PROJECT 01 · AI / GIS</span>
+        <h3>LandslideGuard NER</h3>
+        <p>
+          An AI-based early warning and landslide risk
+          monitoring system designed for Northeast India.
+          It focuses on risk assessment, exposed assets,
+          alerts and emergency response workflows.
+        </p>
+        <div class="tags">
+          <span class="tag">AI/ML</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">PostGIS</span>
+          <span class="tag">MapLibre</span>
+        </div>
+      </div>
+
+      <div class="card project">
+        <span class="project-number">PROJECT 02 · AIoT</span>
+        <h3>Tree Health Monitoring</h3>
+        <p>
+          An AIoT-based tree health monitoring system
+          combining soil and environmental sensors with
+          leaf images to identify tree stress and predict
+          potential deterioration.
+        </p>
+        <div class="tags">
+          <span class="tag">ESP32</span>
+          <span class="tag">LoRa</span>
+          <span class="tag">IoT</span>
+          <span class="tag">Computer Vision</span>
+        </div>
+      </div>
+
+      <div class="card project">
+        <span class="project-number">PROJECT 03 · SOFTWARE</span>
+        <h3>QuickBite</h3>
+        <p>
+          A smart canteen management concept designed
+          to reduce waiting time through digital ordering,
+          UPI payments, QR-based verification and
+          real-time staff order management.
+        </p>
+        <div class="tags">
+          <span class="tag">Digital Payments</span>
+          <span class="tag">QR Code</span>
+          <span class="tag">Cloud Database</span>
+          <span class="tag">Software</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Technical <span>Skills.</span></h2>
+
+    <div class="skills-grid">
+      <div class="card">
+        <h3>Programming</h3>
+        <p>Python · C · Java · SQL</p>
+      </div>
+
+      <div class="card">
+        <h3>AI & Data Science</h3>
+        <p>Machine Learning · Computer Vision · NumPy · Pandas</p>
+      </div>
+
+      <div class="card">
+        <h3>Web Development</h3>
+        <p>HTML · CSS · JavaScript · React · FastAPI</p>
+      </div>
+
+      <div class="card">
+        <h3>IoT & Embedded Systems</h3>
+        <p>ESP32 · LoRa · Sensors · Prototyping</p>
+      </div>
+
+      <div class="card">
+        <h3>Database & GIS</h3>
+        <p>PostgreSQL · PostGIS · Data Visualisation</p>
+      </div>
+
+      <div class="card">
+        <h3>Developer Tools</h3>
+        <p>Git · GitHub · APIs · Debugging</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="container">
+    <h2 class="section-title">My <span>Journey.</span></h2>
+
+    <div class="card timeline">
+      <div class="timeline-item">
+        <h3>B.Tech – Computer Science (AI/ML)</h3>
+        <p>Hyderabad Institute of Technology and Management</p>
+        <p>
+          Building foundations in programming, data structures,
+          databases, mathematics and artificial intelligence.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Hackathons & Projects</h3>
+        <p>
+          Exploring real-world problems, designing solutions
+          and developing working prototypes through
+          collaborative projects.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Continuous Learning</h3>
+        <p>
+          Developing skills in Python, AI/ML, web development,
+          IoT and software engineering.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact">
+      <h2>Let's Build Something <span class="gradient">Great.</span></h2>
+      <p>
+        Have an idea, opportunity or project?
+        Let's connect and create something meaningful.
+      </p>
+
+      <div class="socials">
+        <!-- Replace these placeholder links -->
+        <a class="btn primary" href="mailto:samarthpatil7890@gmail.com">
+          Email Me
+        </a>
+
+        <a class="btn secondary"
+           href="https://github.com/YOUR_GITHUB"
+           target="_blank" rel="noopener">
+          GitHub
+        </a>
+
+        <a class="btn secondary"
+           href="https://linkedin.com/in/YOUR_LINKEDIN"
+           target="_blank" rel="noopener">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Samarth Patil.
+  All Rights Reserved.
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>

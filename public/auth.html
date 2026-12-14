@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>Account | Samarth Patil</title>
+  <style>
+    :root{--bg:#090b12;--card:#141a29;--text:#edf1fb;--muted:#9ba6bd;--purple:#8b7cff;--cyan:#45d6c5}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;display:grid;place-items:center;padding:24px;line-height:1.6}
+    .wrap{width:100%;max-width:460px}
+    a{color:var(--cyan);text-decoration:none}
+    .back{display:inline-block;margin-bottom:20px;color:var(--muted)}
+    .card{background:var(--card);border:1px solid #283047;border-radius:18px;padding:32px;box-shadow:0 18px 60px #0005}
+    .logo{font-size:24px;font-weight:bold;margin-bottom:8px}.logo span{color:var(--purple)}
+    h1{font-size:30px;margin:12px 0 6px}.muted{color:var(--muted);margin-bottom:22px}
+    label{display:block;font-size:14px;margin:14px 0 6px}
+    input{width:100%;padding:13px 14px;border:1px solid #39435c;border-radius:9px;background:#0d1220;color:var(--text);font-size:15px}
+    input:focus{outline:2px solid var(--purple);border-color:transparent}
+    button{width:100%;padding:13px;margin-top:22px;border:0;border-radius:9px;background:var(--purple);color:white;font-size:16px;font-weight:bold;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}
+    .switch{text-align:center;margin-top:20px;color:var(--muted);font-size:14px}
+    .message{display:none;margin-top:15px;padding:11px;border-radius:8px;font-size:14px;overflow-wrap:anywhere}
+    .error{display:block;background:#451d2a;color:#ffd7df}.success{display:block;background:#123a32;color:#c9fff0}
+    .hint{font-size:12px;color:var(--muted);margin-top:12px}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="/">← Back to portfolio</a>
+    <section class="card">
+      <div class="logo">SP<span>.</span></div>
+      <h1 id="heading">Welcome back</h1>
+      <p class="muted" id="subtitle">Log in to your account.</p>
+      <form id="authForm">
+        <div id="nameField" class="hidden">
+          <label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="100">
+        </div>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72">
+        <div id="confirmField" class="hidden">
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72">
+        </div>
+        <button id="submitButton" type="submit">Log in</button>
+      </form>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <p class="switch" id="switchText">Don't have an account? <a href="?mode=signup">Sign up</a></p>
+      <p class="hint">Use at least 8 characters for your password. Never reuse a password from another site.</p>
+    </section>
+  </main>
+  <script src="/auth.js" defer></script>
+</body>
+</html>
